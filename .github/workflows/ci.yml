@@ -1,0 +1,53 @@
+name: CI
+
+on: [push]
+
+jobs:
+  tests:
+
+    runs-on: ubuntu-latest
+        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+
+    services:
+      # Label used to access the service container
+      postgres:
+        # Docker Hub image
+        image: postgres:18
+        # Provide the password for postgres
+
+        ports:
+          # Maps tcp port 5432 on service container to the host
+          - 5433:5432
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: lovelace_factory_test
+        # Set health checks to wait until postgres has started
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Use Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: 'npm'
+        cache-dependency-path: backend/package-lock.json
+    - name: Apply migrations
+      run: |
+        for f in backend/db/migrations/*.sql; do
+          psql -v ON_ERROR_STOP=1 -f "$f"
+        done
+      env:
+        PGHOST: localhost
+        PGPORT: 5433
+        PGUSER: postgres
+        PGPASSWORD: postgres
+        PGDATABASE: lovelace_factory_test
+    - run: npm ci # installe dépendances pour la CI
+      working-directory: ./backend
+    - run: npm run test
+      working-directory: ./backend

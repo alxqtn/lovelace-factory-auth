@@ -17,7 +17,7 @@ const Prenom = z.string("Le prénom est obligatoire").trim().max(100, "Ne peut p
 
 const User = z.object({
   prenom: Prenom,
-  email: z.email("Email invalide").toLowercase().trim(),
+  email: z.email("Email invalide").toLowerCase().trim(),
   motDePasse: z.string("Mot de passe requis").min(LONGUEUR_MIN_MOT_DE_PASSE, "Mot de passe trop court")
 })
 

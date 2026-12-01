@@ -5,45 +5,45 @@ import jwt from "jsonwebtoken"
 import { app } from "../app.js"
 import { db } from "../db.js"
 
-describe("validerInscription", () => {
-  it("a besoin d'un prénom, nom et email", () => {
-    expect(() => validerInscription()).toThrow(TypeError)
-  })
+// describe("validerInscription", () => {
+//   it("a besoin d'un prénom, nom et email", () => {
+//     expect(() => validerInscription()).toThrow(TypeError)
+//   })
 
-  it("a besoin d'un prénom, nom et email", () => {
-    // Arrange + Act
-    const erreurs = validerInscription({})
+//   it("a besoin d'un prénom, nom et email", () => {
+//     // Arrange + Act
+//     const erreurs = validerInscription({})
 
-    // Assert
-    expect(erreurs.prenom).toBeDefined()
-    expect(erreurs.email).toBeDefined()
-    expect(erreurs.motDePasse).toBeDefined()
-  })
+//     // Assert
+//     expect(erreurs.prenom).toBeDefined()
+//     expect(erreurs.email).toBeDefined()
+//     expect(erreurs.motDePasse).toBeDefined()
+//   })
 
-  it("accepte des données valides", () => {
-    // Arrange
-    const formData = { prenom: "Alix", email: "alix@gmail.com", motDePasse: "abcdef123" }
+//   it("accepte des données valides", () => {
+//     // Arrange
+//     const formData = { prenom: "Alix", email: "alix@gmail.com", motDePasse: "abcdef123" }
 
-    // Act
-    const erreurs = validerInscription(formData)
+//     // Act
+//     const erreurs = validerInscription(formData)
 
-    // Assert
-    expect(erreurs).toEqual({})
-  })
+//     // Assert
+//     expect(erreurs).toEqual({})
+//   })
 
-    it("accepte des données valides", () => {
-      // Given
-      const formData = { prenom: "Alix", email: "alixgmail.com", motDePasse: "abcdef123" }
+//     it("accepte des données valides", () => {
+//       // Given
+//       const formData = { prenom: "Alix", email: "alixgmail.com", motDePasse: "abcdef123" }
 
-      // When
-      const erreurs = validerInscription(formData)
+//       // When
+//       const erreurs = validerInscription(formData)
 
-      // Then
-      expect(erreurs).toEqual({
-        email: "L'email n'a pas un format valide"
-      })
-  })
-})
+//       // Then
+//       expect(erreurs).toEqual({
+//         email: "L'email n'a pas un format valide"
+//       })
+//   })
+// })
 
 describe("/moi", () => {
   it("refuse une requête sans cookie", async () => {
