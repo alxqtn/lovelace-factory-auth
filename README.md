@@ -3,6 +3,8 @@
 Le projet d'exercice du cours **« Authentification de bout en bout »** (Ada Tech School · Bloc 2).
 Une API Express reliée à PostgreSQL, un front React, et l'authentification codée étape par étape.
 
+[![CI](https://github.com/alxqtn/lovelace-factory-auth/actions/workflows/ci.yml/badge.svg?branch=with-tests)](https://github.com/alxqtn/lovelace-factory-auth/actions/workflows/ci.yml)
+
 ## Prérequis sur ta machine
 
 | Outil | Version | Vérifier |
