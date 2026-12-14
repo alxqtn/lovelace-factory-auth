@@ -7,8 +7,9 @@
   },
   "scripts": {
     "dev": "node --watch --env-file=.env src/server.js",
-    "start": "node --env-file=.env src/server.js",
-    "test": "node --test"
+    "start": "node src/server.js",
+    "test": "node --test",
+    "db:migrate": "cat db/migrations/*.sql | psql lovelace_factory -v ON_ERROR_STOP=1 -1"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

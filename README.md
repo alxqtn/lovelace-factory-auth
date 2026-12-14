@@ -22,7 +22,7 @@ git switch -c mon-travail depart        # ta branche, à partir du point de dép
 
 # la base
 createdb lovelace_factory
-psql lovelace_factory -f backend/db/migrations/001_initial.sql
+npm --prefix backend run db:migrate
 
 # l'API (terminal 1)
 cd backend
