@@ -1,5 +1,6 @@
 import * as authService from '../services/auth.js';
 import { ErreurHttp } from '../erreurs.js';
+import { logger } from '../utils/logger.js';
 
 const FORMAT_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LONGUEUR_MIN_MOT_DE_PASSE = 8;
@@ -78,4 +79,14 @@ export async function deconnexion(req, res) {
 export async function moi(req, res) {
   const utilisateur = await authService.profil(req.utilisateur.id);
   res.json({ utilisateur });
+}
+
+export async function modifierUtilisateur(req, res) {
+  const utilisateurId = req.params.utilisateurId
+  if (Number(utilisateurId) !== req.utilisateur.id) {
+    const message = 'Interdit de modifier un autre utilisateur'
+    logger.warn(message)
+    throw new ErreurHttp(403, message);
+  }
+  // appeler le service de modification d'utilisateur userService.modifierUtilisateur(utilisateurId)
 }
