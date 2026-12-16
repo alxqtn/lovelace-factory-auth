@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import * as Utilisateur from '../models/Utilisateur.js';
 import { ErreurHttp } from '../erreurs.js';
+import { logger } from '../utils/logger.js';
 
 const COUT_HASH = 10;          // plus c'est haut, plus c'est lent (et sûr)
 const DUREE_SESSION = '2h';
@@ -33,6 +34,7 @@ export async function connecter({ email, motDePasse }) {
   const correct = utilisateur?.mot_de_passe_hash
     && await bcrypt.compare(motDePasse, utilisateur.mot_de_passe_hash);
   if (!correct) {
+    logger.warn("Tentative de connexion échouée", { utilisateurId: utilisateur?.id })
     throw new ErreurHttp(401, 'Email ou mot de passe incorrect');
   }
 
